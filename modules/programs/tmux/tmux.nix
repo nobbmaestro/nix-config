@@ -1,6 +1,5 @@
 {
   self,
-  inputs,
   ...
 }:
 {
@@ -49,7 +48,7 @@
         set -g status-justify absolute-centre
       '';
 
-      tmuxTether = inputs.tmux-tether.packages.${pkgs.system}.default;
+      tmuxTether = "${self.packages.${pkgs.system}.tmux-tether}/bin/tt";
 
       zsh = "${self.packages.${pkgs.system}.zsh}/bin/zsh";
 
@@ -121,7 +120,7 @@
         bind-key C-s send-prefix
 
         # Popup
-        bind-key -n C-f display-popup -T "#[fg=colour6,align=centre] Find Sessions" -w 50% -h 40% -E "${tmuxTether}/bin/tt"
+        bind-key -n C-f display-popup -T "#[fg=colour6,align=centre] Find Sessions" -w 50% -h 40% -E "${tmuxTether}"
 
         # Splits
         bind h split-window -v -c "#{pane_current_path}"
@@ -130,11 +129,5 @@
         # Theme
         source-file ${themeConfig}
       '';
-    };
-
-  flake.modules.hjem.tmux =
-    { ... }:
-    {
-      xdg.config.files."tmux-tether".source = ./etc/tmux-tether.yml;
     };
 }

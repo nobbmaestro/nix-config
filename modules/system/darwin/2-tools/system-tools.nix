@@ -16,7 +16,7 @@
         system-shell
 
         direnv
-        tmux
+        tmux-tether
         nvim-lazygit-navigation
       ];
 
@@ -30,6 +30,7 @@
           lazygit
           neovim
           tmux
+          tmux-tether
           yazi
           zoxide
         ])
