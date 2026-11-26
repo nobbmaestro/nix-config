@@ -11,17 +11,11 @@
     ];
   };
 
-  flake.modules.hjem.system-shell =
-    { pkgs, ... }:
-    {
-      imports = with inputs.self.modules.hjem; [
-        zsh
-      ];
-
-      packages = with inputs.self.packages.${pkgs.system}; [
-        lazyhis
-        starship
-        zsh
-      ];
-    };
+  flake.modules.hjem.system-shell = {
+    imports = with inputs.self.modules.hjem; [
+      zsh
+      lazyhis
+      starship
+    ];
+  };
 }

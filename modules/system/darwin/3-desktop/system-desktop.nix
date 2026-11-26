@@ -32,19 +32,12 @@
     { pkgs, ... }:
     {
       imports = with inputs.self.modules.hjem; [
-        system-tools
-
         aerospace
         kitty
       ];
 
-      packages =
-        (with inputs.self.packages.${pkgs.system}; [
-          aerospace
-          kitty
-        ])
-        ++ (with pkgs; [
-          segger-jlink
-        ]);
+      packages = with pkgs; [
+        segger-jlink
+      ];
     };
 }

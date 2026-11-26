@@ -64,4 +64,10 @@ in
       lzd = "lazydocker";
     };
   };
+
+  flake.modules.hjem.lazydocker =
+    { pkgs, ... }:
+    {
+      packages = [ self.packages.${pkgs.system}.lazydocker ];
+    };
 }

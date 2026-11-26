@@ -19,6 +19,8 @@
   flake.modules.hjem.direnv =
     { pkgs, ... }:
     {
+      packages = [ self.packages.${pkgs.system}.direnv ];
+
       xdg.config.files = {
         "direnv/direnv.toml".source = (pkgs.formats.toml { }).generate "direnv.toml" {
           global = {

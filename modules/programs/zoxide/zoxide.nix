@@ -26,4 +26,10 @@
         eval "$(${zoxide}/bin/zoxide init zsh --cmd cd)"
       '';
     };
+
+  flake.modules.hjem.zoxide =
+    { pkgs, ... }:
+    {
+      packages = [ self.packages.${pkgs.system}.zoxide ];
+    };
 }

@@ -89,6 +89,8 @@
       zsh = self.packages.${pkgs.system}.zsh;
     in
     {
+      packages = [ zsh ];
+
       files.".zshenv".text = ''
         export ZDOTDIR="${zsh.ZDOTDIR}"
         source "$ZDOTDIR/.zshenv"

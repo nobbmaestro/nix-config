@@ -30,15 +30,9 @@
     programs.firefox.enable = true;
   };
 
-  flake.modules.hjem.nixos-desktop-apps =
-    { pkgs, ... }:
-    {
-      imports = with inputs.self.modules.hjem; [
-        kitty
-      ];
-
-      packages = with inputs.self.packages.${pkgs.system}; [
-        kitty
-      ];
-    };
+  flake.modules.hjem.nixos-desktop-apps = {
+    imports = with inputs.self.modules.hjem; [
+      kitty
+    ];
+  };
 }

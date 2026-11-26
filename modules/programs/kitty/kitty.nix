@@ -87,6 +87,8 @@
   flake.modules.hjem.kitty =
     { pkgs, ... }:
     {
+      packages = [ self.packages.${pkgs.system}.kitty ];
+
       xdg.config.files."kitty/kitty.conf".source = "${self.packages.${pkgs.system}.kitty}/kitty.conf";
     };
 }

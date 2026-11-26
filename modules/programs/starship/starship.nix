@@ -156,4 +156,10 @@ in
         eval "$(${starship}/bin/starship init zsh)"
       '';
     };
+
+  flake.modules.hjem.starship =
+    { pkgs, ... }:
+    {
+      packages = [ self.packages.${pkgs.system}.starship ];
+    };
 }

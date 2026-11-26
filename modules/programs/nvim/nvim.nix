@@ -153,4 +153,10 @@
       ];
       settings.config_directory = ./src;
     };
+
+  flake.modules.hjem.neovim =
+    { pkgs, ... }:
+    {
+      packages = [ self.packages.${pkgs.system}.neovim ];
+    };
 }

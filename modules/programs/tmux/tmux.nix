@@ -130,4 +130,10 @@
         source-file ${themeConfig}
       '';
     };
+
+  flake.modules.hjem.tmux =
+    { pkgs, ... }:
+    {
+      packages = [ self.packages.${pkgs.system}.tmux ];
+    };
 }

@@ -1,4 +1,5 @@
 {
+  self,
   inputs,
   ...
 }:
@@ -17,8 +18,10 @@
     };
 
   flake.modules.hjem.tmux-tether =
-    { ... }:
+    { pkgs, ... }:
     {
+      packages = [ self.packages.${pkgs.system}.tmux-tether ];
+
       xdg.config.files."tmux-tether/tmux-tether.yml".source = ./etc/tmux-tether.yml;
     };
 }
