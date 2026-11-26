@@ -37,7 +37,7 @@ in
     { pkgs, ... }:
     {
       imports = with inputs.self.modules.hjem; [
-        system-desktop
+        macos-desktop-apps
       ];
 
       packages = [

@@ -28,7 +28,7 @@
     ];
   };
 
-  flake.modules.hjem.system-desktop =
+  flake.modules.hjem.macos-desktop-apps =
     { pkgs, ... }:
     {
       imports = with inputs.self.modules.hjem; [
