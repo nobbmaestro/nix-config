@@ -130,6 +130,15 @@
           offset_y = 16;
         };
 
+        lockscreen_widgets = {
+          enabled = false;
+        };
+
+        brightness = {
+          enable_ddcutil = true;
+          sync_all_monitors = true;
+        };
+
         nightlight = {
           enabled = true;
           temperature_day = 6500;
@@ -233,6 +242,8 @@
 
       wrapperImplementation = "binary";
 
+      runtimePkgs = [ pkgs.ddcutil ];
+
       env = {
         NOCTALIA_CONFIG_HOME = configHome;
       };
@@ -247,6 +258,9 @@
   flake.modules.hjem.noctalia-shell =
     { pkgs, ... }:
     {
-      packages = [ self.packages.${pkgs.system}.noctalia-shell ];
+      packages = [
+        self.packages.${pkgs.system}.noctalia-shell
+        pkgs.ddcutil
+      ];
     };
 }

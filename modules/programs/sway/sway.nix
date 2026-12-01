@@ -67,6 +67,18 @@
         set $ws8 "${ws 8}"
         set $ws9 "${ws 9}"
 
+        output "LG Electronics LG HDR WQHD 0x000A0C4F" {
+            mode 3840x1600@75Hz
+            scale 1
+            position 0 0
+        }
+
+        output eDP-1 {
+            mode 2880x1920@120Hz
+            scale 1.9
+            position 1200 1600
+        }
+
         input "type:keyboard" {
             xkb_layout "se"
             repeat_rate 40
@@ -168,6 +180,12 @@
         # Launcher and file manager
         bindsym $mod+space exec ${noctaliaExe} msg panel-toggle launcher
         bindsym $mod+e exec luciole
+
+        # Media keys
+        bindsym XF86MonBrightnessUp exec ${noctaliaExe} msg brightness-up
+        bindsym XF86MonBrightnessDown exec ${noctaliaExe} msg brightness-down
+        bindsym XF86KbdBrightnessUp exec ${noctaliaExe} msg keyboard-backlight-up
+        bindsym XF86KbdBrightnessDown exec ${noctaliaExe} msg keyboard-backlight-down
 
         # Resize the focused tile, taking space from its siblings
         bindsym $mod+Ctrl+h resize shrink width 5 ppt
