@@ -1,7 +1,7 @@
 git_command: ""
 session:
     dirs:
-        - /Users/norbertbatiuk/repos
+        - ~/repos
     depth: 0
     markers:
         - .git
