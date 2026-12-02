@@ -91,6 +91,10 @@
           settings_show_advanced = false;
         };
 
+        shell.greeter_sync = {
+          auto_sync = true;
+        };
+
         shell.launcher = {
           layout = "simple";
           compact = true;

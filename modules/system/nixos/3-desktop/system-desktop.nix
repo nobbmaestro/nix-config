@@ -10,7 +10,6 @@
         system-tools
       ];
 
-      services.displayManager.noctalia-greeter.enable = true;
       programs.sway.enable = true;
 
       services.xserver.xkb = {
