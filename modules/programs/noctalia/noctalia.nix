@@ -64,6 +64,25 @@
         };
       };
 
+      loginBoxSettings = {
+        background_color = "surface_container";
+        background_opacity = 0.88;
+        background_radius = 12.0;
+        center_password_text = false;
+        input_opacity = 1.0;
+        input_radius = 12.0;
+        layout = "regular";
+        show_caps_lock = true;
+        show_keyboard_layout = true;
+        show_login_button = true;
+        show_media = false;
+        show_media_controls = true;
+        show_password_reveal = false;
+        show_session_buttons = true;
+        show_unlock_hint = false;
+        show_weather = false;
+      };
+
       settings = {
         shell = {
           avatar_path = ../../../assets/wallpapers/macos-big-sur-stock-night-lone-tree-sedimentary-rocks-6016x6016-3776.jpg;
@@ -130,8 +149,77 @@
           offset_y = 16;
         };
 
+        lockscreen = {
+          transition = [ "crt" ];
+          transition_duration = 500;
+        };
+
         lockscreen_widgets = {
+          enabled = true;
+          schema_version = 2;
+          widget_order = [
+            "lockscreen-login-box@eDP-1"
+            "lockscreen-login-box@DP-1"
+          ];
+        };
+
+        lockscreen_widgets.grid = {
+          cell_size = 16;
+          major_interval = 4;
+          visible = true;
+        };
+
+        lockscreen_widgets.widget."lockscreen-login-box@eDP-1" = {
+          type = "login_box";
+          output = "eDP-1";
+          placement_width = 1440.0;
+          placement_height = 960.0;
+          cx = 720.0;
+          cy = 704.0;
+          box_width = 800.0;
+          box_height = 128.0;
+          rotation = 0.0;
+          settings = loginBoxSettings;
+        };
+
+        lockscreen_widgets.widget."lockscreen-login-box@DP-1" = {
+          type = "login_box";
+          output = "DP-1";
+          placement_width = 3840.0;
+          placement_height = 1600.0;
+          cx = 1920.0;
+          cy = 1418.0;
+          box_width = 810.0;
+          box_height = 196.0;
+          rotation = 0.0;
+          settings = loginBoxSettings;
+        };
+
+        idle = {
+          pre_action_fade_seconds = 0;
+          behavior_order = [
+            "lock"
+            "screen-off"
+            "lock-and-suspend"
+          ];
+        };
+
+        idle.behavior.lock = {
+          action = "lock";
           enabled = false;
+          timeout = 600.0;
+        };
+
+        idle.behavior.screen-off = {
+          action = "screen_off";
+          enabled = false;
+          timeout = 660.0;
+        };
+
+        idle.behavior.lock-and-suspend = {
+          action = "lock_and_suspend";
+          enabled = true;
+          timeout = 900.0;
         };
 
         brightness = {
