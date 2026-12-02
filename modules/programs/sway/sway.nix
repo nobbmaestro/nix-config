@@ -165,8 +165,9 @@
         bindsym $mod+Mod1+Down move workspace to output down
         bindsym $mod+Mod1+Up move workspace to output up
 
-        # Launcher
+        # Launcher and file manager
         bindsym $mod+space exec ${noctaliaExe} msg panel-toggle launcher
+        bindsym $mod+e exec luciole
 
         # Resize the focused tile, taking space from its siblings
         bindsym $mod+Ctrl+h resize shrink width 5 ppt

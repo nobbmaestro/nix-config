@@ -185,6 +185,26 @@
         "type": "github"
       }
     },
+    "luciole": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796147106,
+        "narHash": "sha256-sKN+wDTm5ijKumFWzRX/cMGFX/umtOaEhLbASqceYZY=",
+        "owner": "noctalia-dev",
+        "repo": "luciole",
+        "rev": "2d96f7fbde9de6deaf5f193b1c7e60a84d14a0c0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "luciole",
+        "type": "github"
+      }
+    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -424,6 +444,7 @@
         "hjem": "hjem",
         "import-tree": "import-tree",
         "lazyhis": "lazyhis",
+        "luciole": "luciole",
         "nix-darwin": "nix-darwin",
         "nix-homebrew": "nix-homebrew",
         "nixos-hardware": "nixos-hardware",

@@ -117,6 +117,7 @@
 
         theme.templates = {
           builtin_ids = [
+            "luciole"
             "sway"
           ];
         };

@@ -41,6 +41,7 @@
   flake.modules.hjem.nixos-desktop-apps = {
     imports = with inputs.self.modules.hjem; [
       kitty
+      luciole
       noctalia-shell
       sway
     ];
