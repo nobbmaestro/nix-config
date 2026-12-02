@@ -50,6 +50,7 @@
       packages = [
         self.packages.${pkgs.system}.sway
         pkgs.adwaita-icon-theme
+        pkgs.wl-clipboard
       ];
 
       xdg.config.files."sway/config".source = pkgs.writeText "sway-config" ''
@@ -177,8 +178,9 @@
         bindsym $mod+Mod1+Down move workspace to output down
         bindsym $mod+Mod1+Up move workspace to output up
 
-        # Launcher and file manager
+        # Launcher, clipboard history and file manager
         bindsym $mod+space exec ${noctaliaExe} msg panel-toggle launcher
+        bindsym $mod+y exec ${noctaliaExe} msg panel-toggle clipboard
         bindsym $mod+e exec luciole
 
         # Media keys
