@@ -184,6 +184,9 @@
         bindsym $mod+e exec luciole
 
         # Media keys
+        bindsym XF86AudioRaiseVolume exec wpctl set-volume -l 1.2 @DEFAULT_AUDIO_SINK@ 5%+
+        bindsym XF86AudioLowerVolume exec wpctl set-volume -l 1.2 @DEFAULT_AUDIO_SINK@ 5%-
+
         bindsym XF86MonBrightnessUp exec ${noctaliaExe} msg brightness-up
         bindsym XF86MonBrightnessDown exec ${noctaliaExe} msg brightness-down
         bindsym XF86KbdBrightnessUp exec ${noctaliaExe} msg keyboard-backlight-up
