@@ -90,6 +90,9 @@
       configAfter = ''
         set-option -g default-command "${defaultCommand}"
 
+        set-option -ga update-environment "WAYLAND_DISPLAY"
+        set-hook -g client-attached "run-shell 'tmux set-environment -g SWAYSOCK $(ls -t $XDG_RUNTIME_DIR/sway-ipc.*.sock 2>/dev/null | head -1)'"
+
         # Options
         set-option -g history-file ~/.tmux_history
 
