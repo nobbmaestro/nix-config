@@ -31,8 +31,10 @@
 
       packages = with pkgs; [
         curl
+        fastfetch
         gitflow
         htop
+        jq
         nix-direnv
         ripgrep
         tio
