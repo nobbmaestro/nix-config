@@ -1,26 +1,29 @@
 <h2 align="center">:snowflake: Nobbmaestro's Nix Config :snowflake:</h2>
 
 <p align="center">
-  <a href="https://github.com/nobbmaestro/dotfiles/actions/workflows/build.yml">
-    <img alt="macOS Build" src="https://img.shields.io/github/actions/workflow/status/nobbmaestro/dotfiles/build.yml?style=for-the-badge&logo=github&color=A6DA95&logoColor=D9E0EE&labelColor=302D41&label=macOS%20Build"></a>
+  <a href="https://github.com/nobbmaestro/nix-config/actions/workflows/build.yml">
+    <img alt="CI" src="https://img.shields.io/github/actions/workflow/status/nobbmaestro/nix-config/build.yml?style=for-the-badge&logo=github&color=A6DA95&logoColor=D9E0EE&labelColor=302D41&label=Build"></a>
   <a href="https://github.com/nix-darwin/nix-darwin">
     <img src="https://img.shields.io/badge/nix--darwin-macOS-informational.svg?style=for-the-badge&logo=apple&color=F2CDCD&logoColor=D9E0EE&labelColor=302D41"></a>
+  <a href="https://nixos.org/">
+    <img src="https://img.shields.io/badge/NixOS-linux-informational.svg?style=for-the-badge&logo=linux&color=8AADF4&logoColor=D9E0EE&labelColor=302D41"></a>
   <a href="https://nixos.org/">
     <img src="https://img.shields.io/badge/nixpkgs-unstable-informational.svg?style=for-the-badge&logo=nixos&color=C9CBFF&logoColor=D9E0EE&labelColor=302D41"></a>
 </p>
 
-A fully declarative macOS development environment built on Nix flakes and [nix-darwin](https://github.com/nix-darwin/nix-darwin). Organised with the [dendritic pattern](https://dendrix.oeiuwq.com/Dendritic.html) on top of [flake-parts](https://flake.parts/) and [import-tree](https://github.com/vic/import-tree) — drop a `.nix` file in the right place and it's picked up automatically.
+A fully declarative macOS and NixOS development environment built on Nix flakes, [nix-darwin](https://github.com/nix-darwin/nix-darwin) and [hjem](https://github.com/feel-co/hjem). Organised with the [dendritic pattern](https://dendrix.oeiuwq.com/Dendritic.html) on top of [flake-parts](https://flake.parts/) and [import-tree](https://github.com/vic/import-tree) — drop a `.nix` file in the right place and it's picked up automatically.
 
 ## What's included
 
-### System (nix-darwin)
+### System
 
-Layered under `modules/system/darwin/`:
+Profiles under `modules/system/profiles/` form a chain, each file declaring its
+`nixos`, `darwin` and `hjem` variants side by side:
 
-- **`0-base`** — core macOS system setup and app fixes
-- **`1-shell`** — system-level shell configuration
-- **`2-tools`** — system-level CLI tools
-- **`3-desktop`** — desktop settings, fonts, keyboard, security, and macOS defaults
+- **`1-base`** — nix settings, boot, locale, networking
+- **`2-shell`** — shell configuration
+- **`3-tools`** — CLI tools
+- **`4-desktop`** — desktop apps and settings
 
 ### Programs (wrapped)
 
@@ -29,8 +32,9 @@ Per-program modules under `modules/programs/`:
 - **Editor / shell**: Neovim, Zsh, Starship, Tmux, Kitty
 - **Navigation**: fzf, zoxide, yazi, eza
 - **Git workflow**: Git, LazyGit, LazyDocker
-- **Window management**: AeroSpace (i3-like tiling WM for macOS)
-- **Dev ergonomics**: direnv, [lazyhis](https://github.com/nobbmaestro/lazyhis)
+- **Window management**: AeroSpace (i3-like tiling WM for macOS), Sway (NixOS)
+- **Desktop shell**: [Noctalia](https://github.com/noctalia-dev/noctalia), [Luciole](https://github.com/noctalia-dev/luciole)
+- **Dev ergonomics**: direnv, [lazyhis](https://github.com/nobbmaestro/lazyhis), [tmux-tether](https://github.com/nobbmaestro/tmux-tether)
 
 Each program is a single derivation with its configuration baked in, built with
 [wrapper-modules](https://github.com/BirdeeHub/nix-wrapper-modules). Declaring
@@ -40,7 +44,8 @@ module contains configuration only.
 ### Package management
 
 - Nix (via flakes)
-- Homebrew (via [nix-homebrew](https://github.com/zhaofengli/nix-homebrew))
+- Homebrew (via [nix-homebrew](https://github.com/zhaofengli/nix-homebrew)), macOS only
+- Per-user files and packages via [hjem](https://github.com/feel-co/hjem)
 
 ## Repository layout
 
@@ -48,11 +53,15 @@ module contains configuration only.
 flake.nix                     # minimal entry point — imports ./modules via import-tree
 modules/
 ├── nix/                      # flake-parts setup (lib, wrappers), hjem, homebrew, treefmt
-├── system/darwin/            # nix-darwin system layers (0-base … 3-desktop)
+├── system/
+│   ├── profiles/             # base → shell → tools → desktop
+│   └── settings/             # single-concern system modules, split by nixos/darwin
 ├── programs/                 # per-program wrapper modules
+├── features/                 # cross-program integrations
 ├── users/                    # per-user hjem configs (norbertbatiuk, work)
-└── hosts/                    # per-host darwin configs
-    └── macbook-pro-m1/
+└── hosts/                    # per-host configs
+    ├── framework-13-pro/     # NixOS
+    └── macbook-pro-m1/       # nix-darwin
         ├── configuration.nix # host-level config
         └── users/            # which users live on this host
 ```
