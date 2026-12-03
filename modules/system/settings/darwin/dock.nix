@@ -1,5 +1,5 @@
 {
-  flake.modules.darwin.system-desktop = {
+  flake.modules.darwin.dock = {
     system.defaults.dock = {
       autohide = true;
       magnification = true;

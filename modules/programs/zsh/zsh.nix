@@ -89,6 +89,8 @@
       zsh = self.packages.${pkgs.system}.zsh;
     in
     {
+      packages = [ zsh ];
+
       files.".zshenv".text = ''
         export ZDOTDIR="${zsh.ZDOTDIR}"
         source "$ZDOTDIR/.zshenv"
@@ -102,5 +104,11 @@
         enable = true;
         enableGlobalCompInit = false;
       };
+    };
+
+  flake.modules.nixos.zsh =
+    { ... }:
+    {
+      programs.zsh.enable = true;
     };
 }

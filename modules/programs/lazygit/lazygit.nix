@@ -62,4 +62,10 @@ in
       lzg = "lazygit";
     };
   };
+
+  flake.modules.hjem.lazygit =
+    { pkgs, ... }:
+    {
+      packages = [ self.packages.${pkgs.system}.lazygit ];
+    };
 }

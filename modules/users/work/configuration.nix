@@ -37,7 +37,8 @@ in
     { pkgs, ... }:
     {
       imports = with inputs.self.modules.hjem; [
-        system-desktop
+        system-tools
+        system-desktop-darwin
       ];
 
       packages = [

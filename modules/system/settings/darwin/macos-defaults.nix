@@ -1,5 +1,5 @@
 {
-  flake.modules.darwin.system-desktop = {
+  flake.modules.darwin.macos-defaults = {
     system = {
       defaults = {
         loginwindow.GuestEnabled = false;

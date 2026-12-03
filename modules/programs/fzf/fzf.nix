@@ -28,4 +28,10 @@
         fi
       '';
     };
+
+  flake.modules.hjem.fzf =
+    { pkgs, ... }:
+    {
+      packages = [ self.packages.${pkgs.system}.fzf ];
+    };
 }

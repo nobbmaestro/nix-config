@@ -1,4 +1,8 @@
 {
+  self,
+  ...
+}:
+{
   flake.wrappers.yazi =
     { wlib, ... }:
     {
@@ -9,5 +13,11 @@
         keymap = builtins.fromTOML (builtins.readFile ./etc/keymap.toml);
         theme = builtins.fromTOML (builtins.readFile ./etc/theme.toml);
       };
+    };
+
+  flake.modules.hjem.yazi =
+    { pkgs, ... }:
+    {
+      packages = [ self.packages.${pkgs.system}.yazi ];
     };
 }

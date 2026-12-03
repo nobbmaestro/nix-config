@@ -13,7 +13,10 @@ in
 
       hjem.users."${username}" = {
         directory = "/Users/${username}";
-        imports = [ inputs.self.modules.hjem."${username}" ];
+        imports = [
+          inputs.self.modules.hjem."${username}"
+          inputs.self.modules.hjem.system-desktop-darwin
+        ];
       };
 
       users.users."${username}" = {
@@ -23,11 +26,36 @@ in
       };
     };
 
+  flake.modules.nixos."${username}" =
+    { pkgs, ... }:
+    {
+      imports = with inputs.self.modules.nixos; [ ];
+
+      hjem.users."${username}" = {
+        directory = "/home/${username}";
+        imports = [
+          inputs.self.modules.hjem."${username}"
+          inputs.self.modules.hjem.system-desktop-nixos
+        ];
+      };
+
+      users.users."${username}" = {
+        isNormalUser = true;
+        description = "Norbert Batiuk";
+        shell = pkgs.zsh;
+        extraGroups = [
+          "networkmanager"
+          "wheel"
+          "wireshark"
+        ];
+      };
+    };
+
   flake.modules.hjem."${username}" =
     { pkgs, ... }:
     {
       imports = with inputs.self.modules.hjem; [
-        system-desktop
+        system-tools
       ];
 
       packages = [

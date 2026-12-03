@@ -104,4 +104,10 @@ in
         ''
       ];
     };
+
+  flake.modules.hjem.lazyhis =
+    { pkgs, ... }:
+    {
+      packages = [ self.packages.${pkgs.system}.lazyhis ];
+    };
 }

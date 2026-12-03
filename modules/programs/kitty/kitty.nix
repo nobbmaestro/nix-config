@@ -4,13 +4,26 @@
 }:
 {
   flake.wrappers.kitty =
-    { wlib, ... }:
+    {
+      wlib,
+      pkgs,
+      lib,
+      ...
+    }:
     let
       theme = self.theme;
       inherit (theme) palette;
+
+      fontSize = if pkgs.stdenv.hostPlatform.isDarwin then 13.0 else 10.0;
     in
     {
       imports = [ wlib.wrapperModules.kitty ];
+
+      env = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+        FONTCONFIG_FILE = pkgs.makeFontsConf {
+          fontDirectories = [ pkgs.nerd-fonts.jetbrains-mono ];
+        };
+      };
 
       settings = {
         term = "xterm-256color";
@@ -19,7 +32,7 @@
         bold_font = "JetBrainsMono Nerd Font Mono Bold";
         italic_font = "JetBrainsMono Nerd Font Mono Medium Italic";
         bold_italic_font = "JetBrainsMono Nerd Font Mono Bold Italic";
-        font_size = 13.0;
+        font_size = fontSize;
         modify_font = "cell_height 3px";
         disable_ligatures = "never";
 
@@ -87,6 +100,8 @@
   flake.modules.hjem.kitty =
     { pkgs, ... }:
     {
+      packages = [ self.packages.${pkgs.system}.kitty ];
+
       xdg.config.files."kitty/kitty.conf".source = "${self.packages.${pkgs.system}.kitty}/kitty.conf";
     };
 }

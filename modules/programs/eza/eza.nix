@@ -1,4 +1,8 @@
 {
+  self,
+  ...
+}:
+{
   flake.wrappers.eza =
     {
       wlib,
@@ -35,4 +39,10 @@
       lt = "eza --tree";
     };
   };
+
+  flake.modules.hjem.eza =
+    { pkgs, ... }:
+    {
+      packages = [ self.packages.${pkgs.system}.eza ];
+    };
 }

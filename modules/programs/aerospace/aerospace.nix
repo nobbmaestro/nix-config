@@ -1,4 +1,8 @@
 {
+  self,
+  ...
+}:
+{
   flake.wrappers.aerospace =
     {
       wlib,
@@ -255,6 +259,8 @@
       };
     in
     {
+      packages = [ self.packages.${pkgs.system}.aerospace ];
+
       xdg.config.files."aerospace/aerospace.toml".source =
         (pkgs.formats.toml { }).generate "aerospace.toml"
           settings;
