@@ -3,6 +3,12 @@
   ...
 }:
 {
+  flake.modules.nixos.system-tools = {
+    imports = with inputs.self.modules.nixos; [
+      system-shell
+    ];
+  };
+
   flake.modules.darwin.system-tools = {
     imports = with inputs.self.modules.darwin; [
       system-shell

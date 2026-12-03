@@ -219,4 +219,8 @@
         exec ${noctaliaExe}
       '';
     };
+
+  flake.modules.nixos.sway = {
+    programs.sway.enable = true;
+  };
 }

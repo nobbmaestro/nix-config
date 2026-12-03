@@ -15,7 +15,7 @@ in
         directory = "/Users/${username}";
         imports = [
           inputs.self.modules.hjem."${username}"
-          inputs.self.modules.hjem.macos-desktop-apps
+          inputs.self.modules.hjem.system-desktop-darwin
         ];
       };
 
@@ -35,7 +35,7 @@ in
         directory = "/home/${username}";
         imports = [
           inputs.self.modules.hjem."${username}"
-          inputs.self.modules.hjem.nixos-desktop-apps
+          inputs.self.modules.hjem.system-desktop-nixos
         ];
       };
 

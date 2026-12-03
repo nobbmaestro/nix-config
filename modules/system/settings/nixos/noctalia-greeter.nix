@@ -3,7 +3,7 @@
   ...
 }:
 {
-  flake.modules.nixos.system-desktop =
+  flake.modules.nixos.noctalia-greeter =
     {
       config,
       pkgs,
@@ -29,7 +29,7 @@
 
             wallpaper = {
               path = "${
-                ../../../../../assets/wallpapers/macos-big-sur-stock-night-lone-tree-sedimentary-rocks-6016x6016-3776.jpg
+                ../../../../assets/wallpapers/macos-big-sur-stock-night-lone-tree-sedimentary-rocks-6016x6016-3776.jpg
               }";
               fill_mode = "crop";
             };

@@ -38,7 +38,7 @@ in
     {
       imports = with inputs.self.modules.hjem; [
         system-tools
-        macos-desktop-apps
+        system-desktop-darwin
       ];
 
       packages = [

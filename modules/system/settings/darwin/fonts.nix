@@ -1,5 +1,5 @@
 {
-  flake.modules.darwin.system-desktop =
+  flake.modules.darwin.fonts =
     { pkgs, ... }:
     {
       fonts.packages = with pkgs; [
