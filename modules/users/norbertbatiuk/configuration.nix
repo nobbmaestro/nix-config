@@ -46,6 +46,7 @@ in
         extraGroups = [
           "networkmanager"
           "wheel"
+          "wireshark"
         ];
       };
     };

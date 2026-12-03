@@ -17,6 +17,7 @@
 
       firefox
       sway
+      wireshark
     ];
   };
 
@@ -57,15 +58,26 @@
     ];
   };
 
-  flake.modules.hjem.system-desktop-nixos = {
-    imports = with inputs.self.modules.hjem; [
-      system-desktop
+  flake.modules.hjem.system-desktop-nixos =
+    { pkgs, ... }:
+    {
+      imports = with inputs.self.modules.hjem; [
+        system-desktop
 
-      luciole
-      noctalia-shell
-      sway
-    ];
-  };
+        luciole
+        noctalia-shell
+        sway
+      ];
+
+      packages = with pkgs; [
+        keepassxc
+        obsidian
+        saleae-logic-2
+        spotify
+        thunderbird
+        zapzap # whatsapp wrapper
+      ];
+    };
 
   flake.modules.hjem.system-desktop-darwin =
     { pkgs, ... }:
