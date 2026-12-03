@@ -28,9 +28,7 @@
             theme_mode = "dark";
 
             wallpaper = {
-              path = "${
-                ../../../../assets/wallpapers/macos-big-sur-stock-night-lone-tree-sedimentary-rocks-6016x6016-3776.jpg
-              }";
+              path = "${inputs.self.wallpapers.vermilionCliffs}";
               fill_mode = "crop";
             };
           };

@@ -85,7 +85,7 @@
 
       settings = {
         shell = {
-          avatar_path = ../../../assets/wallpapers/macos-big-sur-stock-night-lone-tree-sedimentary-rocks-6016x6016-3776.jpg;
+          avatar_path = "";
           clipboard_enabled = true;
           clipboard_auto_paste = "off";
           settings_show_advanced = false;
@@ -116,7 +116,7 @@
           enabled = true;
           fill_mode = "crop";
           fill_color = "#000000";
-          directory = ../../../assets/wallpapers;
+          directory = self.wallpaperDir;
           transition = [
             "fade"
             "disc"
@@ -127,7 +127,7 @@
         };
 
         wallpaper.default = {
-          path = ../../../assets/wallpapers/macos-big-sur-stock-night-lone-tree-sedimentary-rocks-6016x6016-3776.jpg;
+          path = self.wallpapers.vermilionCliffs;
         };
 
         theme = {
