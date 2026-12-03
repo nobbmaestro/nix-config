@@ -4,7 +4,12 @@
 }:
 {
   flake.wrappers.kitty =
-    { wlib, ... }:
+    {
+      wlib,
+      pkgs,
+      lib,
+      ...
+    }:
     let
       theme = self.theme;
       inherit (theme) palette;
@@ -13,6 +18,12 @@
     in
     {
       imports = [ wlib.wrapperModules.kitty ];
+
+      env = lib.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
+        FONTCONFIG_FILE = pkgs.makeFontsConf {
+          fontDirectories = [ pkgs.nerd-fonts.jetbrains-mono ];
+        };
+      };
 
       settings = {
         term = "xterm-256color";
