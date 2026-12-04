@@ -25,7 +25,7 @@
         "direnv/direnv.toml".source = (pkgs.formats.toml { }).generate "direnv.toml" {
           global = {
             hide_env_diff = true;
-            log_format = "-";
+            log_filter = "^$";
           };
         };
 
