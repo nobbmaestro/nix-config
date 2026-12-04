@@ -256,6 +256,7 @@
             "clock"
           ];
           end = [
+            "tray"
             "bluetooth"
             "network"
             "volume"

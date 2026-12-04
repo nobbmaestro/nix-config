@@ -33,6 +33,8 @@
 
       noctaliaExe = lib.getExe self.packages.${pkgs.system}.noctalia-shell;
 
+      udiskieExe = lib.getExe pkgs.udiskie;
+
       ws = builtins.elemAt [
         "0:home"
         "1:term"
@@ -51,6 +53,7 @@
         self.packages.${pkgs.system}.sway
         pkgs.adwaita-icon-theme
         pkgs.wl-clipboard
+        pkgs.udiskie
       ];
 
       xdg.config.files."sway/config".source = pkgs.writeText "sway-config" ''
@@ -217,6 +220,7 @@
         for_window [app_id="org.gnome.Papers"] move to workspace $ws7, workspace $ws7
 
         exec ${noctaliaExe}
+        exec ${udiskieExe} --automount --notify --tray --appindicator --file-manager luciole
       '';
     };
 

@@ -12,6 +12,7 @@
       i2c
       keyboard
       power
+      usb
 
       noctalia-greeter
 
