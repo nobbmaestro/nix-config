@@ -105,6 +105,7 @@
         seat seat0 xcursor_theme Adwaita 22
 
         focus_follows_mouse yes
+        focus_on_window_activation focus
 
         # Styling of the tiled windows
         default_border pixel 1
