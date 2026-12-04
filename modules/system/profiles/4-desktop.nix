@@ -13,6 +13,7 @@
       keyboard
       power
       usb
+      xdg
 
       noctalia-greeter
 
