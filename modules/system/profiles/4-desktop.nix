@@ -7,6 +7,7 @@
     imports = with inputs.self.modules.nixos; [
       system-tools
 
+      airpods
       audio
       bluetooth
       i2c

@@ -45,6 +45,11 @@
     git-hooks-nix.url = "github:cachix/git-hooks.nix";
 
     # Applications
+    librepods = {
+      url = "github:nobbmaestro/librepods";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     claude-code = {
       url = "github:sadjow/claude-code-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -58,6 +63,12 @@
     tmux-tether = {
       url = "github:nobbmaestro/tmux-tether";
       inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # Noctalia plugins
+    noctalia-airpods-widget = {
+      url = "github:nobbmaestro/noctalia-airpods-widget";
+      flake = false;
     };
   };
 

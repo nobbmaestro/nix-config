@@ -83,6 +83,11 @@
         show_weather = false;
       };
 
+      pluginsDir = pkgs.runCommand "noctalia-plugins" { } ''
+        mkdir -p $out
+        ln -s ${inputs.noctalia-airpods-widget} $out/airpods
+      '';
+
       settings = {
         shell = {
           avatar_path = "";
@@ -237,6 +242,18 @@
           temperature_night = 4000;
         };
 
+        plugins = {
+          enabled = [ "harveywuk/airpods" ];
+          source = [
+            {
+              name = "nix";
+              kind = "path";
+              location = "${pluginsDir}";
+              enabled = true;
+            }
+          ];
+        };
+
         bar.main = {
           position = "top";
           margin_ends = 8;
@@ -257,6 +274,7 @@
           ];
           end = [
             "tray"
+            "airpods"
             "bluetooth"
             "network"
             "volume"
@@ -282,6 +300,10 @@
         widget.mic-volume = {
           type = "volume";
           device = "input";
+        };
+
+        widget.airpods = {
+          type = "harveywuk/airpods:airpods";
         };
 
         widget.battery = {
