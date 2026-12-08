@@ -19,6 +19,12 @@
         "flakes"
       ];
 
+      nix.gc = {
+        automatic = true;
+        dates = "weekly";
+        options = "--delete-older-than 15d";
+      };
+
       nixpkgs.config.allowUnfree = true;
 
       system.stateVersion = "26.05";
