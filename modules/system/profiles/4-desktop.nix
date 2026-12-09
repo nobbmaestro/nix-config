@@ -10,6 +10,7 @@
       airpods
       audio
       bluetooth
+      gvfs
       i2c
       keyboard
       power
