@@ -117,6 +117,10 @@
           global = true;
         };
 
+        shell.screenshot = {
+          directory = "~/Desktop";
+        };
+
         wallpaper = {
           enabled = true;
           fill_mode = "crop";

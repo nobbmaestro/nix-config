@@ -187,6 +187,9 @@
         bindsym $mod+y exec ${noctaliaExe} msg panel-toggle clipboard
         bindsym $mod+e exec luciole
 
+        # Screenshot
+        bindsym F11 exec ${noctaliaExe} msg screenshot-region
+
         # Media keys
         bindsym XF86AudioRaiseVolume exec wpctl set-volume -l 1.2 @DEFAULT_AUDIO_SINK@ 5%+
         bindsym XF86AudioLowerVolume exec wpctl set-volume -l 1.2 @DEFAULT_AUDIO_SINK@ 5%-
