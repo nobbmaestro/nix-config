@@ -1,0 +1,23 @@
+Sort workspace pills by index across monitors
+
+The workspaces bar widget appends one output's workspaces at a time, so a bar
+configured with monitors = ["*"] renders them grouped per monitor (and with the
+bar's own monitor first), not in workspace order. Re-sort the collected list by
+workspace index so every bar shows a single ascending run.
+
+Only the multi-monitor branch is touched; the default single-output path is
+already ordered by the compositor backend.
+
+--- a/src/shell/bar/widgets/workspaces_widget.cpp
++++ b/src/shell/bar/widgets/workspaces_widget.cpp
+@@ -229,6 +229,10 @@
+     for (auto* output : selected) {
+       appendWorkspaces(output);
+     }
++
++    // Each output contributes its workspaces as one block, so a bar covering
++    // several monitors lists them grouped instead of in compositor order.
++    std::ranges::stable_sort(current, {}, [](const WorkspaceState& state) { return state.workspace.index; });
+   }
+
+   if (!m_cachedState.empty() && !current.empty() && !std::ranges::any_of(current, [](const WorkspaceState& state) {

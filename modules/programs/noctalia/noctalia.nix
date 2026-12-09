@@ -357,7 +357,11 @@
     {
       imports = [ wlib.modules.default ];
 
-      package = lib.mkDefault inputs.noctalia.packages.${pkgs.system}.default;
+      package = lib.mkDefault (
+        inputs.noctalia.packages.${pkgs.system}.default.overrideAttrs (prev: {
+          patches = (prev.patches or [ ]) ++ [ ./workspaces-sort-across-monitors.patch ];
+        })
+      );
 
       wrapperImplementation = "binary";
 
